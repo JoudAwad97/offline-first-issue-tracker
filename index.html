@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline-First Issue Tracker — spine</title>
+    <style>
+      :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+      body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+      h1 { font-size: 1.25rem; }
+      .row { display: flex; gap: .5rem; align-items: center; padding: .35rem 0; border-bottom: 1px solid #8884; }
+      .status { font-size: .75rem; opacity: .7; }
+      .bar { display: flex; gap: .5rem; align-items: center; margin: 1rem 0; }
+      .pill { font-size: .75rem; padding: .1rem .5rem; border: 1px solid #8888; border-radius: 999px; }
+      button { cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Offline-First Issue Tracker <span class="pill" id="net">online</span></h1>
+    <p class="status">
+      Open DevTools → Application → Service Workers (or the Network "Offline" toggle) to cut
+      connectivity, edit a few issues, then come back online and watch the queue drain.
+    </p>
+    <div class="bar">
+      <button id="toggle-net">Toggle simulated network</button>
+      <button id="pull">Pull from server</button>
+      <span class="status" id="queue">queue: 0 pending</span>
+      <span class="status" id="budget"></span>
+    </div>
+    <div id="list"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
